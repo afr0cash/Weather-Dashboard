@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard | Day 36</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__content">
+                <div class="header__title">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h1>Sage's Weather Dashboard</h1>
+                </div>
+                <div class="header__location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="location">San Francisco, CA</span>
+                </div>
+            </div>
+            <div class="header__date" id="currentDate"></div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Current Weather Card -->
+            <section class="card card--current">
+                <div class="current-weather">
+                    <div class="current-weather__icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="current-weather__info">
+                        <div class="current-weather__temp">
+                            <span class="temp-value" id="currentTemp">72</span>
+                            <span class="temp-unit">°F</span>
+                        </div>
+                        <div class="current-weather__desc" id="currentDesc">Sunny</div>
+                        <div class="current-weather__details">
+                            <span><i class="fas fa-eye"></i> <span id="visibility">10 mi</span></span>
+                            <span><i class="fas fa-tint"></i> <span id="humidity">65%</span></span>
+                            <span><i class="fas fa-wind"></i> <span id="windSpeed">8 mph</span></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Cards -->
+            <section class="card card--stat">
+                <div class="stat-card">
+                    <div class="stat-card__icon stat-card__icon--temp">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="stat-card__content">
+                        <div class="stat-card__label">Feels Like</div>
+                        <div class="stat-card__value" id="feelsLike">75°F</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card card--stat">
+                <div class="stat-card">
+                    <div class="stat-card__icon stat-card__icon--pressure">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                    </div>
+                    <div class="stat-card__content">
+                        <div class="stat-card__label">Pressure</div>
+                        <div class="stat-card__value" id="pressure">1013 hPa</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card card--stat">
+                <div class="stat-card">
+                    <div class="stat-card__icon stat-card__icon--uv">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="stat-card__content">
+                        <div class="stat-card__label">UV Index</div>
+                        <div class="stat-card__value" id="uvIndex">6</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Temperature Chart -->
+            <section class="card card--chart">
+                <div class="chart-header">
+                    <h2 class="chart-title">
+                        <i class="fas fa-chart-line"></i>
+                        Temperature Trend (24h)
+                    </h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Humidity Chart -->
+            <section class="card card--chart">
+                <div class="chart-header">
+                    <h2 class="chart-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Humidity Levels
+                    </h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="humidityChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Wind Speed Chart -->
+            <section class="card card--chart">
+                <div class="chart-header">
+                    <h2 class="chart-title">
+                        <i class="fas fa-wind"></i>
+                        Wind Speed
+                    </h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="windChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Hourly Forecast -->
+            <section class="card card--hourly">
+                <div class="chart-header">
+                    <h2 class="chart-title">
+                        <i class="fas fa-clock"></i>
+                        Hourly Forecast
+                    </h2>
+                </div>
+                <div class="hourly-forecast" id="hourlyForecast"></div>
+            </section>
+
+            <!-- Weekly Forecast -->
+            <section class="card card--weekly">
+                <div class="chart-header">
+                    <h2 class="chart-title">
+                        <i class="fas fa-calendar-week"></i>
+                        7-Day Forecast
+                    </h2>
+                </div>
+                <div class="weekly-forecast" id="weeklyForecast"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
